@@ -13,11 +13,13 @@ export interface Project {
 
 export interface Skill {
   name: string;
-  level: number; // percentage (e.g. 90)
+  icon: string; // inline SVG path or identifier
+  color: string; // accent hex color for the glow/icon
 }
 
 export interface SkillCategory {
   title: string;
+  icon: string; // category icon (lucide name)
   skills: Skill[];
 }
 

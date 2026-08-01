@@ -183,89 +183,144 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Right Image/Graphic Column */}
+          {/* Right Visual — Reference Design */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
             className="lg:col-span-5 flex justify-center items-center"
           >
-            <div className="relative w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] md:w-[380px] md:h-[380px]">
-
-              {/* Outer Rotating Glowing Rings */}
+            {/* .visual */}
+            <div
+              className="relative flex items-center justify-center"
+              style={{ height: "520px", width: "340px" }}
+            >
+              {/* Badge b1 — React / Next.js (top-left) */}
               <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-[-15px] rounded-full border border-dashed border-primary/10 pointer-events-none"
-              />
+                animate={{ y: [0, -7, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+                style={{
+                  position: "absolute",
+                  top: "8%",
+                  left: "-6%",
+                  background: "#0C121A",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  borderRadius: "8px",
+                  padding: "8px 14px",
+                  fontFamily: "monospace",
+                  fontSize: "12px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  zIndex: 2,
+                  color: "#f0f8fa",
+                  fontWeight: 600,
+                  whiteSpace: "nowrap",
+                  boxShadow: "0 8px 24px rgba(0,0,0,0.4)",
+                }}
+              >
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#2DD4BF", flexShrink: 0 }} />
+                React / Next.js
+              </motion.div>
+
+              {/* Badge b2 — Node.js (bottom-right) */}
               <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-[-5px] rounded-full border border-dashed border-secondary/10 pointer-events-none"
-              />
+                animate={{ y: [0, 7, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                style={{
+                  position: "absolute",
+                  bottom: "14%",
+                  right: "-8%",
+                  background: "#0C121A",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  borderRadius: "8px",
+                  padding: "8px 14px",
+                  fontFamily: "monospace",
+                  fontSize: "12px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  zIndex: 2,
+                  color: "#f0f8fa",
+                  fontWeight: 600,
+                  whiteSpace: "nowrap",
+                  boxShadow: "0 8px 24px rgba(0,0,0,0.4)",
+                }}
+              >
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#F2A93C", flexShrink: 0 }} />
+                Node.js
+              </motion.div>
 
-              {/* Neon border circle */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-primary via-cyan-400 to-secondary rounded-full p-[2px] shadow-2xl shadow-primary/10">
-
-                {/* Profile Container */}
-                <div className="w-full h-full bg-[#040d12] rounded-full overflow-hidden flex items-center justify-center relative group">
-
-                  {/* Real Image Placeholder (If present) */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/profile.png"
-                    alt={personalInfo.name}
-                    onError={(e) => {
-                      // Fallback: replace with an elegant developer avatar SVG when image path is empty/fails
-                      e.currentTarget.style.display = "none";
-                      const parent = e.currentTarget.parentElement;
-                      const fallback = parent?.querySelector(".fallback-svg");
-                      if (fallback) fallback.classList.remove("hidden");
-                    }}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-
-                  {/* Fallback elegant designer avatar SVG */}
-                  <div className="fallback-svg hidden w-full h-full flex items-center justify-center bg-gradient-to-b from-[#0a202b] to-[#050f14]">
-                    <svg
-                      viewBox="0 0 100 100"
-                      className="w-2/3 h-2/3 text-primary/70 fill-none stroke-current"
-                      strokeWidth="1.5"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M10 80h80M25 80l5-25h40l5 25M30 50V30c0-10 8-15 20-15s20 5 20 15v20M45 35h10M40 42h20"
-                      />
-                      <circle cx="50" cy="30" r="4" className="fill-secondary animate-pulse" />
-                    </svg>
-                  </div>
-
-                  {/* Ambient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
-                </div>
+              {/* .frame — chamfered polygon clip-path */}
+              <div
+                style={{
+                  position: "relative",
+                  width: "340px",
+                  height: "420px",
+                  clipPath: "polygon(20% 0%, 100% 0%, 100% 80%, 80% 100%, 0% 100%, 0% 20%)",
+                  overflow: "hidden",
+                  border: "1px solid rgba(45,212,191,0.4)",
+                }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/profile.png"
+                  alt={personalInfo.name}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    objectPosition: "top",
+                    filter: "grayscale(15%) contrast(1.05)",
+                    display: "block",
+                  }}
+                />
+                {/* ::after bottom fade overlay */}
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    background: "linear-gradient(180deg, transparent 55%, rgba(7,11,16,0.85) 100%)",
+                    pointerEvents: "none",
+                  }}
+                />
               </div>
 
-              {/* Float floating skill tag badges */}
+              {/* .code-card */}
               <motion.div
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="absolute -top-4 -left-4 px-4 py-2 glass-panel rounded-2xl shadow-md text-xs font-bold text-slate-100 flex items-center gap-1.5 border border-white/5"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.85, duration: 0.55, ease: "easeOut" }}
+                style={{
+                  position: "absolute",
+                  bottom: "-6%",
+                  left: "-10%",
+                  width: "230px",
+                  background: "#0C121A",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  borderRadius: "10px",
+                  padding: "14px 16px",
+                  fontFamily: "monospace",
+                  fontSize: "11.5px",
+                  lineHeight: 1.7,
+                  color: "#8B93A1",
+                  zIndex: 3,
+                  boxShadow: "0 20px 40px rgba(0,0,0,0.4)",
+                }}
               >
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> React / Next.js
+                <div><span style={{ color: "#2DD4BF" }}>const</span> dev = {"{"}</div>
+                <div>&nbsp;&nbsp;stack: <span style={{ color: "#F2A93C" }}>&apos;MERN&apos;</span>,</div>
+                <div>&nbsp;&nbsp;based: <span style={{ color: "#F2A93C" }}>&apos;remote&apos;</span>,</div>
+                <div>&nbsp;&nbsp;status: <span style={{ color: "#F2A93C" }}>&apos;available&apos;</span></div>
+                <div>{"}"}</div>
               </motion.div>
 
-              <motion.div
-                animate={{ y: [0, 8, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute -bottom-2 -right-4 px-4 py-2 glass-panel rounded-2xl shadow-md text-xs font-bold text-slate-100 flex items-center gap-1.5 border border-white/5"
-              >
-                <span className="w-2 h-2 rounded-full bg-primary" /> Node.js
-              </motion.div>
             </div>
           </motion.div>
-
         </div>
+
+
+
 
         {/* Scroll Indicator */}
         <motion.div
